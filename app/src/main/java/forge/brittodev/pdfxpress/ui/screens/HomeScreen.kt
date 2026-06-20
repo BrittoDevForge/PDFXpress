@@ -26,33 +26,32 @@ fun HomeScreen(
 ) {
     val pdfPickLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
-    ) {
-        uri -> uri?.let { onPickClicked(it) }
+    ) { uri ->
+        uri?.let { onPickClicked(it) }
     }
     Scaffold(
         topBar = {
             MyTopBar()
         }
     ) { innerPadding ->
-        Surface(
-            modifier.padding(innerPadding)
+        Column(
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = modifier.fillMaxSize().padding(innerPadding)
         ) {
-            Column(
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = modifier.fillMaxSize()
-            ) {
-                FilledTonalButton(
-                    onClick = { pdfPickLauncher.launch(
+            FilledTonalButton(
+                onClick = {
+                    pdfPickLauncher.launch(
                         arrayOf("application/pdf")
-                    ) }
-                ) {
-                    Text(
-                        text = "Pick PDF",
-                        fontSize = 24.sp
                     )
                 }
+            ) {
+                Text(
+                    text = "Pick PDF",
+                    fontSize = 24.sp
+                )
             }
         }
+
     }
 }
