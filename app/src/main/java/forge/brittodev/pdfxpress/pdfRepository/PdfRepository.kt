@@ -40,7 +40,7 @@ class PdfRepository(
             val matrix = Matrix()
             matrix.postScale(scale.toFloat(), scale.toFloat())
             val bitmap =
-                createBitmap(page.width * scale, page.height * scale, Bitmap.Config.ARGB_8888)
+                createBitmap(page.width * scale, page.height * scale, Bitmap.Config.ARGB_4444)
             page.render(
                 bitmap,
                 null,
